@@ -1658,6 +1658,13 @@ current_isa = ["rv32iZbkx"]
 insn_xperm("xperm4", "010", 4)
 insn_xperm("xperm8", "100", 8)
 
+### Zicond: Integer conditional operations
+
+current_isa = ["rv32iZicond"]
+
+insn_alu("czero_eqz", "0000111", "101", "rvfi_rs2_rdata == 0 ? 0 : rvfi_rs1_rdata")
+insn_alu("czero_nez", "0000111", "111", "rvfi_rs2_rdata != 0 ? 0 : rvfi_rs1_rdata")
+
 ## Compressed Integer ISA (IC)
 
 current_isa = ["rv32ic"]
@@ -1746,6 +1753,8 @@ for ext in ["Zbc", "Zbkb", "Zbkc", "Zbkx"]:
         continue
     isa_propagate(ext)
 
+## Zicond extension
+isa_propagate("Zicond")
 
 ## Additional ISA combinations
 isa_propagate("Zba_Zbb_Zbc_Zbs")
