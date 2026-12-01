@@ -137,6 +137,9 @@ The following RISC-V ISA modules are supported for testing:
    * - Zbkx
      - 1.0
      - Crossbar permutations.
+   * - Zicond
+     - 1.0
+     - Integer conditional operations.
 
 .. Implementation of I C and M extensions pre-date ratification (2019), so I'm not 100% sure on version
 
